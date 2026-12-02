@@ -1,29 +1,31 @@
-import type { ReactNode } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
-
-import { ThemedText } from '@/components/atoms/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing, ThemeColor } from "@/constants/theme";
+import { useThemeColor } from "@/hooks/use-theme-color";
+import { Pressable, StyleSheet } from "react-native";
+import ThemedIcon, { Icon } from "../atoms/themed-icon";
+import { ThemedText } from "../atoms/themed-text";
 
 type Props = {
+  icon: Icon;
   label: string;
-  icon: ReactNode;
   focused: boolean;
   onPress: () => void;
-  onLongPress?: () => void;
 };
 
-// Um item da barra de navegação: ícone + rótulo. O destaque vem do estado `focused` (NavBar).
-export function NavItem({ label, icon, focused, onPress, onLongPress }: Props) {
+export default function NavItem({ icon, label, focused, onPress }: Props) {
+  const tint = useThemeColor("tint");
+  const onTint = useThemeColor("onTint");
+  const text = useThemeColor("text");
+  const contentColor: ThemeColor = focused ? "onTint" : "text";
+  const bgColor = focused ? tint : "transparent";
   return (
     <Pressable
+      onPress={onPress}
       accessibilityRole="tab"
       accessibilityState={{ selected: focused }}
-      accessibilityLabel={label}
-      onPress={onPress}
-      onLongPress={onLongPress}
-      style={({ pressed }) => [styles.item, pressed && styles.pressed]}>
-      {icon}
-      <ThemedText type="small" themeColor={focused ? 'text' : 'textSecondary'}>
+      style={[styles.navItem, { backgroundColor: bgColor }]}
+    >
+      <ThemedIcon icon={icon} size="medium" color={contentColor} />
+      <ThemedText type="xSmallBold" themeColor={contentColor}>
         {label}
       </ThemedText>
     </Pressable>
@@ -31,14 +33,11 @@ export function NavItem({ label, icon, focused, onPress, onLongPress }: Props) {
 }
 
 const styles = StyleSheet.create({
-  item: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: Spacing.half,
-    paddingVertical: Spacing.two,
-  },
-  pressed: {
-    opacity: 0.7,
+  navItem: {
+    alignItems: "center",
+    justifyContent: "center",
+    padding: Spacing.two,
+    paddingHorizontal: Spacing.four,
+    borderRadius: Radius.large,
   },
 });

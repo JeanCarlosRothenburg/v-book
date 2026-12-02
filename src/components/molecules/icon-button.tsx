@@ -1,11 +1,11 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from "react-native";
 
-import { Icon, type IconName } from '@/components/atoms/icon';
-import { Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
+import ThemedIcon, { Icon } from "../atoms/themed-icon";
 
 type Props = {
-  icon: IconName;
+  icon: Icon;
   label: string; // texto lido por leitores de tela
   onPress?: () => void;
 };
@@ -24,8 +24,9 @@ export function IconButton({ icon, label, onPress }: Props) {
         styles.botao,
         { backgroundColor: theme.backgroundElement },
         pressed && styles.pressed,
-      ]}>
-      <Icon name={icon} size={22} />
+      ]}
+    >
+      <ThemedIcon icon={icon} size="small" />
     </Pressable>
   );
 }
@@ -35,8 +36,8 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   pressed: {
     opacity: 0.7,

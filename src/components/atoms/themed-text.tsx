@@ -7,6 +7,8 @@ export type ThemedTextProps = TextProps & {
   type?:
     | "default"
     | "title"
+    | "xSmall"
+    | "xSmallBold"
     | "small"
     | "smallBold"
     | "subtitle"
@@ -33,6 +35,16 @@ export function ThemedText({
 }
 
 const styles = StyleSheet.create({
+  xSmall: {
+    fontSize: 12,
+    lineHeight: 18,
+    fontWeight: 300,
+  },
+  xSmallBold: {
+    fontSize: 12,
+    lineHeight: 18,
+    fontWeight: 700,
+  },
   small: {
     fontSize: 14,
     lineHeight: 20,
