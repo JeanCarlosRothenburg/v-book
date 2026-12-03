@@ -55,12 +55,12 @@ Join our community of developers creating universal apps.
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
 
-## Regras de negócio — Tela inicial e Tela Estante
+## Regras de negócio — Telas do app
 
 > Por enquanto o front usa dados de teste (`src/features/books/repository/local/books-data.ts`). Abaixo está o que o back/banco precisa fornecer.
 
 ### Livro
-Cada livro tem: `id`, `titulo`, `autor`, `genero` e `paginas`. Campos opcionais:
+Cada livro tem: `id`, `titulo`, `autor`, `genero`, `paginas` e `preco` (em reais, ex.: `49.9`; o front mostra como R$ 49,90). Campos opcionais:
 
 | Campo | Para que serve |
 |---|---|
@@ -88,6 +88,27 @@ Um livro só pode ter um status por vez. Ao terminar de ler, passa de `lendo` pa
 - Ordem: lendo, depois lidos (mais recente primeiro) e por fim não lidos (por título).
 - Mostra a quantidade de livros encontrados e a mensagem "Nenhum livro encontrado" quando nada bate com a busca/filtro.
 
+### Barra do topo
+- Título da tela à esquerda; engrenagem (configurações), sino (notificações) e um círculo com as iniciais do usuário à direita.
+- O círculo com as iniciais abre a tela Perfil. Aparece na Loja, no Carrinho e na Biblioteca.
+
+### Tela Carrinho
+- Os livros são digitais: cada livro entra uma vez no carrinho, sem quantidade.
+- Mostra a quantidade de livros e, para cada um, capa, título, autor, preço e o botão **Remover**.
+- Embaixo ficam o **Total** (soma dos preços) e o botão **Finalizar compra**.
+- Carrinho vazio: mensagem "Seu carrinho está vazio." e botão **Ver a Loja**.
+- Por enquanto o carrinho começa com livros de teste (`src/features/cart/repository/local/cart-repository.ts`) e ainda não há como adicionar livros: isso vai ficar na tela de detalhes do livro, que ainda não existe. O carrinho fica só na memória (recarregar o app volta ao carrinho de teste).
+
+### Tela Finalizar compra
+- Abre pelo botão **Finalizar compra** do Carrinho. Mostra o resumo do pedido (título, autor e preço de cada livro) e o total.
+- Ainda não há forma de pagamento. **Confirmar compra** esvazia o carrinho e mostra "Compra concluída", com o botão **Voltar para a Loja**.
+- A compra não muda a Biblioteca (ainda não existe a ideia de "livro comprado").
+
+### Tela Perfil
+- Abre pelo círculo com as iniciais na barra do topo.
+- Mostra as iniciais, o nome e o e-mail do usuário e o resumo de leitura: livros **lidos**, **páginas** lidas, **nota média** e livros que está **lendo**.
+- **Configurações**, **Notificações** e **Sair** ainda não fazem nada (handlers em `src/app/profile.tsx`).
+
 ### O que o back precisa oferecer
 - `GET /livros?novidade=true` — livros da seção Novidades.
 - `GET /livros?original=true` — livros da seção Originais.
@@ -95,3 +116,8 @@ Um livro só pode ter um status por vez. Ao terminar de ler, passa de `lendo` pa
 - `GET /livros?status=lido&busca=texto` — livros lidos, já ordenados por `dataLeitura` decrescente, com filtro opcional por título/autor.
 - `GET /livros?busca=texto&favorito=true` — livros da Estante; `status` (`lendo`/`lido`) e `favorito` são filtros opcionais, e "Não lido" = livros sem `status`.
 - `GET /livros?status=lendo` — livros em andamento.
+- `GET /carrinho` — livros que estão no carrinho do usuário (com `preco`).
+- `POST /carrinho` — coloca um livro no carrinho (corpo `{ livroId }`); se ele já estiver lá, não duplica.
+- `DELETE /carrinho/:livroId` — tira um livro do carrinho.
+- `POST /pedidos` — cria o pedido com os livros do carrinho e esvazia o carrinho (sem pagamento por enquanto).
+- `GET /usuario` — usuário logado: `id`, `nome` e `email`.
