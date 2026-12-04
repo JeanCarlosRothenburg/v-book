@@ -6,15 +6,14 @@ import ThemedIcon from "@/components/atoms/themed-icon";
 import { ThemedText } from "@/components/atoms/themed-text";
 import { ThemedView } from "@/components/atoms/themed-view";
 import { Spacing } from "@/constants/theme";
-import { getCover } from "@/features/books/repository";
-import type { Livro } from "@/types/book";
+import type { Book } from "@/types/book";
 import { formatPrice } from "@/utils/format-price";
 
 const COVER_WIDTH = 64;
 const COVER_HEIGHT = 88;
 
 type Props = {
-  livro: Livro;
+  livro: Book;
   onRemover: () => void;
 };
 
@@ -23,25 +22,24 @@ export function CartItem({ livro, onRemover }: Props) {
   return (
     <ThemedView type="backgroundElement" style={styles.card}>
       <BookCover
-        titulo={livro.titulo}
-        corIndice={livro.id}
-        source={getCover(livro)}
+        titulo={livro.title}
+        source={livro.cover_url ? { uri: livro.cover_url } : undefined}
         width={COVER_WIDTH}
         height={COVER_HEIGHT}
       />
       <View style={styles.info}>
         <ThemedText type="smallBold" numberOfLines={2}>
-          {livro.titulo}
+          {livro.title}
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
-          {livro.autor}
+          {livro.author?.name}
         </ThemedText>
         <View style={styles.rodape}>
-          <ThemedText type="smallBold">{formatPrice(livro.preco)}</ThemedText>
+          <ThemedText type="smallBold">{formatPrice(livro.price)}</ThemedText>
           <Pressable
             onPress={onRemover}
             accessibilityRole="button"
-            accessibilityLabel={`Remover ${livro.titulo} do carrinho`}
+            accessibilityLabel={`Remover ${livro.title} do carrinho`}
             hitSlop={Spacing.two}
             style={({ pressed }) => [styles.remover, pressed && styles.pressed]}
           >

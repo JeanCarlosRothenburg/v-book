@@ -5,32 +5,39 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/atoms/themed-text';
 import { ThemedView } from '@/components/atoms/themed-view';
-import { FilterChips } from '@/components/molecules/filter-chips';
 import { SearchBar } from '@/components/molecules/search-bar';
 import { BookList } from '@/components/organisms/book-list';
+import ErrorState from '@/components/organisms/error-state';
+import LoadingState from '@/components/organisms/loading-state';
 import { TopBar } from '@/components/organisms/top-bar';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
-import { listLibrary } from '@/features/library/repository';
-import type { LibraryFilter } from '@/features/library/types';
 import { getCurrentUser } from '@/features/user/repository';
+import { useLibrary } from '@/hooks/use-library';
 import { useTheme } from '@/hooks/use-theme';
 import { getInitials } from '@/utils/get-initials';
 
-const FILTROS: { valor: LibraryFilter; rotulo: string }[] = [
-  { valor: 'todos', rotulo: 'Marcar tudo' },
-  { valor: 'lendo', rotulo: 'Lendo' },
-  { valor: 'favoritos', rotulo: 'Favoritos' },
-  { valor: 'nao-lido', rotulo: 'Não lido' },
-];
+// Minúsculas e sem acentos, para a busca ignorar os dois.
+const normalize = (value: string) =>
+  value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-// Tela ESTANTE (antiga "Consultas"): busca + filtros + lista de livros com capa.
+// Tela ESTANTE: livros adquiridos, com busca por título ou autor.
 export default function LibraryScreen() {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
   const [busca, setBusca] = useState('');
-  const [filtro, setFiltro] = useState<LibraryFilter>('todos');
+  const { items, isLoading, error } = useLibrary();
 
-  const livros = listLibrary(filtro, busca);
+  if (isLoading) return <LoadingState />;
+  if (error) return <ErrorState />;
+
+  const term = normalize(busca.trim());
+  const livros = items
+    .map((item) => item.book)
+    .filter(
+      (book) =>
+        normalize(book.title).includes(term) ||
+        normalize(book.author?.name ?? '').includes(term),
+    );
 
   return (
     <ScrollView
@@ -55,7 +62,6 @@ export default function LibraryScreen() {
         </ThemedText>
 
         <SearchBar value={busca} onChangeText={setBusca} />
-        <FilterChips opcoes={FILTROS} valor={filtro} onChange={setFiltro} />
 
         <BookList livros={livros} />
       </ThemedView>

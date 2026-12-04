@@ -1,14 +1,14 @@
 import { FlatList, Platform, StyleSheet } from 'react-native';
 
-import { BookCoverItem } from '@/components/molecules/book-cover-item';
 import { ThemedText } from '@/components/atoms/themed-text';
 import { ThemedView } from '@/components/atoms/themed-view';
+import { BookCoverItem } from '@/components/molecules/book-cover-item';
 import { Spacing } from '@/constants/theme';
-import type { Livro } from '@/types/book';
+import type { Book } from '@/types/book';
 
 type Props = {
   titulo: string;
-  livros: Livro[];
+  livros: Book[];
 };
 
 // Uma seção da tela inicial: título + fileira de livros que rola para o lado.
@@ -22,7 +22,7 @@ export function BookSection({ titulo, livros }: Props) {
       </ThemedText>
       <FlatList
         data={livros}
-        keyExtractor={(livro) => String(livro.id)}
+        keyExtractor={(livro) => livro.id}
         renderItem={({ item }) => <BookCoverItem livro={item} />}
         horizontal
         // No navegador mostra a barra de rolagem, porque o mouse não "arrasta".

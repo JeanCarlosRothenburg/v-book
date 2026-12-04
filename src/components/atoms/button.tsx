@@ -1,20 +1,20 @@
-import { Pressable, StyleSheet } from "react-native";
+import { Pressable, StyleSheet } from 'react-native';
 
-import { ThemedText } from "@/components/atoms/themed-text";
-import { Radius, Spacing } from "@/constants/theme";
-import { useTheme } from "@/hooks/use-theme";
+import { ThemedText } from '@/components/atoms/themed-text';
+import { Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 type Props = {
   rotulo: string;
   onPress?: () => void;
-  variante?: "primario" | "secundario"; // primário = cor de destaque do tema
+  variante?: 'primario' | 'secundario'; // primário = cor de destaque do tema
 };
 
 // Botão de ação com texto (Finalizar compra, Confirmar compra, Ver a Loja...).
 // Ocupa toda a largura de onde for colocado.
-export function Button({ rotulo, onPress, variante = "primario" }: Props) {
+export function Button({ rotulo, onPress, variante = 'primario' }: Props) {
   const theme = useTheme();
-  const primario = variante === "primario";
+  const primario = variante === 'primario';
 
   return (
     <Pressable
@@ -38,9 +38,9 @@ export function Button({ rotulo, onPress, variante = "primario" }: Props) {
 
 const styles = StyleSheet.create({
   botao: {
-    width: "100%",
-    alignItems: "center",
-    justifyContent: "center",
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.four,
     borderRadius: Radius.large,

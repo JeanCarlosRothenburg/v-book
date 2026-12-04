@@ -2,7 +2,11 @@ import { Image, type ImageSource } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/atoms/themed-text';
-import { BookCoverColors, BookCoverTextColor, Spacing } from '@/constants/theme';
+import {
+  BookCoverColors,
+  BookCoverTextColor,
+  Spacing,
+} from '@/constants/theme';
 
 type Props = {
   titulo: string;
@@ -13,12 +17,19 @@ type Props = {
 };
 
 // Imagem de capa de um livro (só a imagem; título/autor ficam nos componentes que usam este).
-export function BookCover({ titulo, corIndice = 0, source, width, height }: Props) {
+export function BookCover({
+  titulo,
+  corIndice = 0,
+  source,
+  width,
+  height,
+}: Props) {
   if (source) {
     return (
       <Image
         source={source}
         contentFit="cover"
+        contentPosition="center"
         accessibilityLabel={`Capa de ${titulo}`}
         style={[styles.capa, { width, height }]}
       />
@@ -30,8 +41,13 @@ export function BookCover({ titulo, corIndice = 0, source, width, height }: Prop
       style={[
         styles.capa,
         styles.reserva,
-        { width, height, backgroundColor: BookCoverColors[corIndice % BookCoverColors.length] },
-      ]}>
+        {
+          width,
+          height,
+          backgroundColor: BookCoverColors[corIndice % BookCoverColors.length],
+        },
+      ]}
+    >
       <ThemedText type="smallBold" style={styles.titulo} numberOfLines={5}>
         {titulo}
       </ThemedText>

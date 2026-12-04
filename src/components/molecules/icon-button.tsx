@@ -1,17 +1,18 @@
 import { Pressable, StyleSheet } from "react-native";
 
-import { Spacing } from "@/constants/theme";
+import { IconSizes, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 import ThemedIcon, { Icon } from "../atoms/themed-icon";
 
 type Props = {
   icon: Icon;
   label: string; // texto lido por leitores de tela
+  size?: keyof typeof IconSizes;
   onPress?: () => void;
 };
 
 // Botão redondo só com ícone (engrenagem, sino...).
-export function IconButton({ icon, label, onPress }: Props) {
+export function IconButton({ icon, label, size = "medium", onPress }: Props) {
   const theme = useTheme();
 
   return (
@@ -26,7 +27,7 @@ export function IconButton({ icon, label, onPress }: Props) {
         pressed && styles.pressed,
       ]}
     >
-      <ThemedIcon icon={icon} size="medium" />
+      <ThemedIcon icon={icon} size={size} />
     </Pressable>
   );
 }

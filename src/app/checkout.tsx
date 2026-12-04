@@ -9,26 +9,30 @@ import { ThemedView } from "@/components/atoms/themed-view";
 import { Notice } from "@/components/molecules/notice";
 import { SummaryRow } from "@/components/molecules/summary-row";
 import { CheckoutBar } from "@/components/organisms/checkout-bar";
+import ErrorState from "@/components/organisms/error-state";
+import LoadingState from "@/components/organisms/loading-state";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
-import { useCart } from "@/features/cart/cart-context";
+import { useCart } from "@/hooks/use-cart";
 import { useTheme } from "@/hooks/use-theme";
 
 // Tela FINALIZAR COMPRA: resumo do pedido e confirmação. Ainda não há forma de
-// pagamento: confirmar só esvazia o carrinho e mostra "Compra concluída".
+// pagamento: confirmar passa os livros para a biblioteca e esvazia o carrinho.
 export default function CheckoutScreen() {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
-  const { livros, total, clearCart } = useCart();
+  const { items, total, isLoading, error, checkout } = useCart();
   const [concluida, setConcluida] = useState(false);
 
-  const confirmar = () => {
-    // TODO: enviar o pedido para o back (POST /pedidos) quando a API existir
-    clearCart();
+  const confirmar = async () => {
+    await checkout();
     setConcluida(true);
   };
   const voltarParaLoja = () => router.dismissTo("/");
 
-  if (concluida || livros.length === 0) {
+  if (isLoading) return <LoadingState />;
+  if (error) return <ErrorState />;
+
+  if (concluida || items.length === 0) {
     return (
       <ScrollView
         style={{ backgroundColor: theme.background }}
@@ -69,8 +73,13 @@ export default function CheckoutScreen() {
             Resumo do pedido
           </ThemedText>
 
-          {livros.map((livro) => (
-            <SummaryRow key={livro.id} rotulo={livro.titulo} detalhe={livro.autor} valor={livro.preco} />
+          {items.map((item) => (
+            <SummaryRow
+              key={item.id}
+              rotulo={item.book.title}
+              detalhe={item.book.author?.name}
+              valor={item.book.price}
+            />
           ))}
 
           <View style={[styles.divisoria, { backgroundColor: theme.border }]} />

@@ -3,33 +3,35 @@ import { Pressable, StyleSheet } from 'react-native';
 import { BookCover } from '@/components/atoms/book-cover';
 import { ThemedText } from '@/components/atoms/themed-text';
 import { Spacing } from '@/constants/theme';
-import { getCover } from '@/features/books/repository';
-import type { Livro } from '@/types/book';
+import type { Book } from '@/types/book';
+import { openBookDetails } from '@/utils/navigation';
 
 // Tamanho de cada "quadrado" de livro. Mude aqui para deixar maior ou menor.
 export const COVER_WIDTH = 120;
 export const COVER_HEIGHT = 150;
 
 type Props = {
-  livro: Livro;
-  onPress?: () => void; // ainda não há tela de detalhe; fica pronto para quando houver
+  livro: Book;
 };
 
 // Item da fileira da tela inicial: imagem da capa + autor embaixo.
-export function BookCoverItem({ livro, onPress }: Props) {
+export function BookCoverItem({ livro }: Props) {
   return (
     <Pressable
-      onPress={onPress}
-      style={({ pressed }) => [styles.item, pressed && styles.pressed]}>
+      onPress={() => openBookDetails(livro.id)}
+      style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+    >
       <BookCover
-        titulo={livro.titulo}
-        corIndice={livro.id}
-        source={getCover(livro)}
+        titulo={livro.title}
+        source={livro.cover_url ? { uri: livro.cover_url } : undefined}
         width={COVER_WIDTH}
         height={COVER_HEIGHT}
       />
+      <ThemedText type="smallBold" numberOfLines={1}>
+        {livro.title}
+      </ThemedText>
       <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
-        {livro.autor}
+        {livro.author?.name}
       </ThemedText>
     </Pressable>
   );

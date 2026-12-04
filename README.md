@@ -121,3 +121,15 @@ Um livro só pode ter um status por vez. Ao terminar de ler, passa de `lendo` pa
 - `DELETE /carrinho/:livroId` — tira um livro do carrinho.
 - `POST /pedidos` — cria o pedido com os livros do carrinho e esvazia o carrinho (sem pagamento por enquanto).
 - `GET /usuario` — usuário logado: `id`, `nome` e `email`.
+
+## Observações - Jean:
+
+- Toda vez que o banco for alterado no Supabase o `@types/database.types.ts`deve ser recriado para refletir a nova estrutura do banco
+- Para configurar o Supabase no projeto é necessário criar um arquivo de variáveis de ambiente local (`.env`) com a seguinte estrutura
+
+```
+// URL pública do projeto
+EXPO_PUBLIC_SUPABASE_URL=
+// Chave pública da API
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```

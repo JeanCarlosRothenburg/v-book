@@ -8,10 +8,12 @@ import { ThemedView } from "@/components/atoms/themed-view";
 import { CartItem } from "@/components/molecules/cart-item";
 import { Notice } from "@/components/molecules/notice";
 import { SummaryRow } from "@/components/molecules/summary-row";
+import ErrorState from "@/components/organisms/error-state";
+import LoadingState from "@/components/organisms/loading-state";
 import { TopBar } from "@/components/organisms/top-bar";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
-import { useCart } from "@/features/cart/cart-context";
 import { getCurrentUser } from "@/features/user/repository";
+import { useCart } from "@/hooks/use-cart";
 import { useTheme } from "@/hooks/use-theme";
 import { getInitials } from "@/utils/get-initials";
 
@@ -20,11 +22,13 @@ import { getInitials } from "@/utils/get-initials";
 const NAV_BAR_SPACE = Spacing.six + Spacing.five + Spacing.three;
 
 // Tela CARRINHO: livros escolhidos (digitais, um de cada), total e "Finalizar compra".
-// Por enquanto começa com livros de teste (features/cart/repository/local).
 export default function CartScreen() {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
-  const { livros, total, removeFromCart } = useCart();
+  const { items, total, isLoading, error, remove } = useCart();
+
+  if (isLoading) return <LoadingState />;
+  if (error) return <ErrorState />;
 
   return (
     <ScrollView
@@ -45,7 +49,7 @@ export default function CartScreen() {
           style={styles.topo}
         />
 
-        {livros.length === 0 ? (
+        {items.length === 0 ? (
           <Notice
             titulo="Seu carrinho está vazio."
             rotuloBotao="Ver a Loja"
@@ -54,11 +58,11 @@ export default function CartScreen() {
         ) : (
           <>
             <ThemedText themeColor="textSecondary">
-              {livros.length} {livros.length === 1 ? "livro" : "livros"}
+              {items.length} {items.length === 1 ? "livro" : "livros"}
             </ThemedText>
 
-            {livros.map((livro) => (
-              <CartItem key={livro.id} livro={livro} onRemover={() => removeFromCart(livro.id)} />
+            {items.map((item) => (
+              <CartItem key={item.id} livro={item.book} onRemover={() => remove(item.book_id)} />
             ))}
 
             <SummaryRow rotulo="Total" valor={total} destaque />

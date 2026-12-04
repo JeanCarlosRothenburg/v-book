@@ -5,17 +5,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemedView } from '@/components/atoms/themed-view';
 import { BookSection } from '@/components/organisms/book-section';
 import { TopBar } from '@/components/organisms/top-bar';
+import { BookGenderLabels } from '@/constants/book';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
-import { GENRES, listByGenre, listNewReleases, listOriginals } from '@/features/home/repository';
 import { getCurrentUser } from '@/features/user/repository';
+import { useBooks } from '@/hooks/use-books';
 import { useTheme } from '@/hooks/use-theme';
 import { getInitials } from '@/utils/get-initials';
 
-// Tela INICIAL: seções (Novidades, Originais e uma por gênero), cada uma com uma
-// fileira de livros que rola para o lado.
+// Tela INICIAL: uma seção por gênero, cada uma com uma fileira de livros que rola para o lado.
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
+  const books = useBooks();
 
   // Ações do topo. Ainda não existem as telas de configurações e de notificações:
   // quando existirem, troque os corpos abaixo por `router.push('/configuracoes')` etc.
@@ -32,10 +33,12 @@ export default function HomeScreen() {
       contentContainerStyle={[
         styles.content,
         {
-          paddingTop: Platform.OS === 'web' ? Spacing.six : insets.top + Spacing.three,
+          paddingTop:
+            Platform.OS === 'web' ? Spacing.six : insets.top + Spacing.three,
           paddingBottom: Spacing.four,
         },
-      ]}>
+      ]}
+    >
       <ThemedView style={styles.container}>
         <TopBar
           titulo="Início"
@@ -45,12 +48,12 @@ export default function HomeScreen() {
           onPressPerfil={() => router.push('/profile')}
         />
 
-        <BookSection titulo="Novidades" livros={listNewReleases()} />
-        <BookSection titulo="Originais" livros={listOriginals()} />
-
-        {/* Uma seção para cada gênero da lista GENRES (src/features/home/repository) */}
-        {GENRES.map((genero) => (
-          <BookSection key={genero} titulo={genero} livros={listByGenre(genero)} />
+        {Object.entries(BookGenderLabels).map(([gender, label]) => (
+          <BookSection
+            key={gender}
+            titulo={label}
+            livros={books.filter((book) => book.gender === gender)}
+          />
         ))}
       </ThemedView>
     </ScrollView>

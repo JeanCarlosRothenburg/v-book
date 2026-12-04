@@ -1,5 +1,7 @@
 import type { ImageSource } from 'expo-image';
 
+import { Tables } from './database.types';
+
 // Modelo de livro compartilhado entre as features (home, library...).
 // Os nomes dos campos seguem o contrato com o back descrito no README.
 export type Livro = {
@@ -18,3 +20,10 @@ export type Livro = {
   favorito?: boolean; // marcado como favorito (filtro "Favoritos" da Estante)
   capa?: ImageSource; // imagem da capa; se vier vazia usa a provisória de features/books/repository/local/covers.ts
 };
+
+export type Book = Tables<'book'> & {
+  author: Pick<Tables<'author'>, 'name'> | null;
+  cover_url: string | null;
+};
+
+export type BookPage = Pick<Tables<'book_page'>, 'number' | 'content'>;
