@@ -35,7 +35,9 @@ export default function CheckoutScreen() {
     try {
       await checkout();
       setConcluida(true);
-    } catch {
+    } catch (err) {
+      // A mensagem na tela é genérica; o erro real fica no console para diagnóstico.
+      console.error("Falha ao confirmar a compra:", err);
       setErroCompra("Não foi possível concluir a compra. Confira a conexão e tente de novo.");
     } finally {
       enviandoRef.current = false;

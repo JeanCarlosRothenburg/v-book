@@ -16,9 +16,14 @@ export class RemoteLibraryRepository implements LibraryRepository {
   }
 
   async add(bookIds: string[]): Promise<void> {
+    // book_id é único na tabela: um livro que já está na estante é ignorado,
+    // em vez de fazer a compra inteira falhar por chave duplicada.
     const { error } = await supabase
       .from('library')
-      .insert(bookIds.map((bookId) => ({ book_id: bookId })));
+      .upsert(
+        bookIds.map((bookId) => ({ book_id: bookId })),
+        { onConflict: 'book_id', ignoreDuplicates: true },
+      );
     if (error) throw error;
   }
 }
