@@ -1,10 +1,6 @@
+import { GlassSurface } from "@/components/atoms/glass-surface";
 import { tabIcons } from "@/constants/tabs";
 import { Radius, Spacing } from "@/constants/theme";
-import {
-  GlassView,
-  isGlassEffectAPIAvailable,
-  isLiquidGlassAvailable,
-} from "expo-glass-effect";
 import { BottomTabBarProps } from "expo-router/build/layouts/TabsClient.js";
 import { StyleSheet } from "react-native";
 import NavItem from "../molecules/nav-item";
@@ -16,15 +12,10 @@ export default function NavBar({
   navigateToTab,
   insets,
 }: BottomTabBarProps) {
-  const backgroundColorFallback =
-    isLiquidGlassAvailable() && isGlassEffectAPIAvailable()
-      ? undefined
-      : { backgroundColor: "white" };
   return (
-    <GlassView
+    <GlassSurface
       style={[
         styles.glassView,
-        backgroundColorFallback,
         {
           bottom: insets.bottom + Spacing.four,
         },
@@ -51,7 +42,7 @@ export default function NavBar({
           />
         );
       })}
-    </GlassView>
+    </GlassSurface>
   );
 }
 

@@ -26,7 +26,7 @@ export function IconButton({ icon, label, onPress }: Props) {
         pressed && styles.pressed,
       ]}
     >
-      <ThemedIcon icon={icon} size="small" />
+      <ThemedIcon icon={icon} size="medium" />
     </Pressable>
   );
 }

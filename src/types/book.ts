@@ -8,6 +8,7 @@ export type Livro = {
   autor: string;
   genero: string;
   paginas: number;
+  preco: number; // em reais, ex.: 49.9
   status?: 'lendo' | 'lido'; // sem status = ainda não leu
   paginaAtual?: number; // só para livros 'lendo'
   nota?: number; // 1 a 5, só para livros 'lido'
