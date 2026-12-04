@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { CheckCircle } from "iconoir-react-native";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -22,10 +22,25 @@ export default function CheckoutScreen() {
   const theme = useTheme();
   const { items, total, isLoading, error, checkout } = useCart();
   const [concluida, setConcluida] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [erroCompra, setErroCompra] = useState<string>();
+  // O estado só muda na próxima renderização; o ref barra um segundo toque na hora.
+  const enviandoRef = useRef(false);
 
   const confirmar = async () => {
-    await checkout();
-    setConcluida(true);
+    if (enviandoRef.current) return;
+    enviandoRef.current = true;
+    setEnviando(true);
+    setErroCompra(undefined);
+    try {
+      await checkout();
+      setConcluida(true);
+    } catch {
+      setErroCompra("Não foi possível concluir a compra. Confira a conexão e tente de novo.");
+    } finally {
+      enviandoRef.current = false;
+      setEnviando(false);
+    }
   };
   const voltarParaLoja = () => router.dismissTo("/");
 
@@ -65,7 +80,8 @@ export default function CheckoutScreen() {
         contentContainerStyle={[
           styles.content,
           // espaço para a barra fixa de "Confirmar compra" não cobrir o último livro
-          { paddingBottom: insets.bottom + Spacing.six * 2 },
+          // (a barra cresce quando mostra a mensagem de erro)
+          { paddingBottom: insets.bottom + Spacing.six * (erroCompra ? 3 : 2) },
         ]}
       >
         <ThemedView style={styles.container}>
@@ -87,7 +103,7 @@ export default function CheckoutScreen() {
         </ThemedView>
       </ScrollView>
 
-      <CheckoutBar onConfirmar={confirmar} />
+      <CheckoutBar onConfirmar={confirmar} enviando={enviando} erro={erroCompra} />
     </View>
   );
 }

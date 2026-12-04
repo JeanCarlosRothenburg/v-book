@@ -32,7 +32,8 @@ export function useCart() {
     }, []),
   );
 
-  const total = items.reduce((sum, item) => sum + item.book.price, 0);
+  // Livro sem preço no banco (price null) entra no total como zero.
+  const total = items.reduce((sum, item) => sum + (item.book.price ?? 0), 0);
 
   async function remove(bookId: string) {
     await cartRepository.remove(bookId);
