@@ -14,7 +14,8 @@ export default function ShareButton({
   book,
   size = 'small',
 }: ShareButtonProps) {
-  const icon = Platform.select({ ios: ShareIos, android: ShareAndroid });
+  // Sem "default", na web o ícone fica undefined e a tela de detalhes quebra.
+  const icon = Platform.select({ ios: ShareIos, default: ShareAndroid });
   async function shareBook(id: string, title: string) {
     const url = Linking.createURL(`/book/${id}`);
     await Share.share({ message: `${title}: ${url}` });
