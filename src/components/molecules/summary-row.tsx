@@ -7,7 +7,7 @@ import { formatPrice } from "@/utils/format-price";
 type Props = {
   rotulo: string;
   detalhe?: string; // segunda linha, menor (ex.: autor)
-  valor: number; // em reais
+  valor: number | null; // em reais; null = livro sem preço no banco
   destaque?: boolean; // linha de total: texto maior e em negrito
 };
 

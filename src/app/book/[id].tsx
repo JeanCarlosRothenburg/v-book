@@ -11,6 +11,7 @@ import { Fonts, Spacing } from '@/constants/theme';
 import { useBook } from '@/hooks/use-book';
 import { useBookInCart } from '@/hooks/use-book-in-cart';
 import { useTheme } from '@/hooks/use-theme';
+import { formatPrice } from '@/utils/format-price';
 import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -92,12 +93,7 @@ export default function BookDetail() {
           <ThemedText type="xSmall" themeColor="textSecondary">
             E-book
           </ThemedText>
-          <ThemedText type="smallBold">
-            {book.price.toLocaleString('pt-BR', {
-              style: 'currency',
-              currency: 'BRL',
-            })}
-          </ThemedText>
+          <ThemedText type="smallBold">{formatPrice(book.price)}</ThemedText>
         </View>
         <View style={styles.buttonWrapper}>
           <Button
